@@ -78,3 +78,7 @@ The exporter reads `items[].path` and `items[].label` from a JSON playlist when 
 The Playlist Thumbnails Updater overwrites custom thumbnails for any game that has a server thumbnail, so an exported set can be replaced by RetroArch itself. https://docs.libretro.com/guides/roms-playlists-thumbnails/
 
 > Make sure filenames are Windows file system compatible, and are not too long — https://github.com/libretro/libretro-database
+
+## Measured on 2026-12-24
+
+The `Named_Boxarts` subtree of the Commodore_-_64 repository held 2,886 PNG entries when recorded with the git-trees API (root tree, then the folder's tree); the GitHub contents API returned only the first 1,000 and the recursive whole-repository tree came back truncated at 58,758 entries, which is why the adapter reads the folder's own tree. [derived]

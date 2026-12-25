@@ -39,7 +39,8 @@ Anti-goals (a failure even if the code works)
 - Windows 11 workstation; Python 3.12 at `C:\Users\james\AI\Python312\python.exe`; stdlib only
   outside `adapters/image/`; Norton intercepts TLS (`tools/tls.py` pattern); never open `.env*`.
 - NotebookLM free plan: 50 sources per notebook; owner logs the session in; `ask` prompts < 7 KB.
-- libretro-thumbnails' C64 set is small (~213 covers) and keyed to the No-Intro C64 list
+- libretro-thumbnails' C64 Named_Boxarts set held 2,886 covers on 2026-12-24 (an earlier ~213 estimate came from a
+  third-party checker keyed to the No-Intro DAT) and is keyed to No-Intro names
   (cartridges, tapes, Preservation Project disks); TOSEC names dominate real C64 collections.
 - ScreenScraper and TheGamesDB require per-user credentials and enforce rate limits.
 - Workspace conventions: default dry-run, literal `live` to write; no `Co-Authored-By` trailer;
