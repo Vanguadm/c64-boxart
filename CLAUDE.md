@@ -21,10 +21,12 @@ check and the owner's licence decision).
                 roms/     scanner.py (walk, sha1, zip inner file)
                 catalog/  snapshot.py (data/catalog-c64.json as a CatalogPort; libretro name list as another)
                 store/    sqlite_store.py (sqlite + objects/<sha256> + MANIFEST.jsonl; assets keyed by sha256+game+kind)
-                export/   (empty until kb/docs/ carries the frontend pages -- see Invariant 11)
+                export/   common.py (policy-gated plan/apply, NOTICE.md, safe filenames), plain_tree.py,
+                          retroarch.py, launchbox.py, emulationstation.py (legacy gamelist merge + ES-DE) --
+                          each implements the kb/docs/domain/ file named in its docstring
                 image/    stdlib_image.py (PNG/JPEG headers, PNG pass-through), pillow_image.py (the only PIL import)
     app.py      application services: run_scan, run_identify, run_acquire (ports in, no defaults)
-    cli.py      scan | identify | acquire [live] | pending | check | export(pending)
+    cli.py      scan | identify | acquire [live] | pending | check | export --target plain|retroarch|launchbox|emulationstation [live]
     tools/      check_sources.py (kb/SOURCES.md gate), check_corpus.py (store gate), build_catalog.py, tls.py
     tests/      stdlib unittest, synthetic fixtures in tests/fixtures/, NO network (tests/test_architecture.py enforces)
     kb/         SOURCES.md (APPROVED 2026-12-24, 94 URLs), notebooks.json, raw/ (git-ignored), docs/
@@ -42,6 +44,11 @@ Interpreter: `C:\Users\james\AI\Python312\python.exe` (the PATH `python` is the 
     C:/Users/james/AI/Python312/python.exe cli.py identify <roms> [--libretro-listing SUBTREE.json] [--accept pending.json]
     C:/Users/james/AI/Python312/python.exe cli.py acquire --source libretro [--source commons] [live]   # dry run without `live`
     C:/Users/james/AI/Python312/python.exe cli.py pending | check
+    C:/Users/james/AI/Python312/python.exe cli.py export --target retroarch --dest <RetroArch>/thumbnails [--playlist X.lpl] [live]
+    C:/Users/james/AI/Python312/python.exe cli.py export --target launchbox --dest <LaunchBox> [--platform-xml Data/Platforms/Commodore 64.xml] [live]
+    C:/Users/james/AI/Python312/python.exe cli.py export --target emulationstation --dest <roms>/c64 [--layout es-de --dest <ES-DE>/downloaded_media] [live]
+    C:/Users/james/AI/Python312/python.exe cli.py export --target plain --dest <folder> [--pack] [live]   # --pack = redistributable only
+    C:/Users/james/AI/Python312/python.exe -m tools.check_sources --offline --docs     # kb/docs: URLs approved, quotes verbatim
 
 NotebookLM CLI (the `notebooklm.exe` shim is missing from the venv; always `python -m notebooklm`):
 

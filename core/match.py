@@ -93,3 +93,8 @@ def best(query: str, candidates: Iterable[str], threshold: float = THRESHOLD) ->
     if len(ranked) > 1 and ranked[1][1] == first[1]:
         return Result(AMBIGUOUS, None, first[1], top)
     return Result(MATCH, first[0], first[1], top)
+
+
+def ascii_fold(s: str) -> str:
+    """Diacritics stripped and anything non-ASCII replaced by '?', for frontends that render ASCII only."""
+    return _strip_diacritics(s).encode("ascii", "replace").decode("ascii")

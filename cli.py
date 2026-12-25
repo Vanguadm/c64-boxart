@@ -59,6 +59,12 @@ def main(argv=None) -> int:
     e.add_argument("--store", default=str(DEFAULT_STORE)); e.add_argument("--dest", required=True)
     e.add_argument("--pack", action="store_true", help="shareable pack: only redistributable licences (plain target only)")
     e.add_argument("--overwrite", action="store_true"); e.add_argument("mode", nargs="?", choices=["live"])
+    e.add_argument("--playlist", help="retroarch: JSON .lpl whose labels name the thumbnails")
+    e.add_argument("--playlist-name", help="retroarch: thumbnails subfolder (default: Commodore - 64)")
+    e.add_argument("--platform-folder", help="launchbox: Images/<folder> (default: Commodore 64)")
+    e.add_argument("--suffix", default="-01", help="launchbox: filename suffix (default -01)")
+    e.add_argument("--platform-xml", help="launchbox: Data/Platforms/<Platform>.xml to take titles from")
+    e.add_argument("--layout", default="legacy", choices=["legacy", "es-de"], help="emulationstation: gamelist.xml (legacy) or ES-DE media tree")
     args = p.parse_args(argv)
 
     if args.cmd == "scan":
@@ -112,14 +118,25 @@ def main(argv=None) -> int:
         return check_main(["--store", args.store])
     if args.cmd == "export":
         from adapters.export import common as ex
-        if args.target != "plain":
-            print(f"export {args.target}: written after the Domain notebook's pages for that frontend are distilled into "
-                  "kb/docs/ (invariant 11: layouts are not coded from memory).", file=sys.stderr)
+        if args.pack and args.target != "plain":
+            print("--pack is only for the plain tree: frontends are local use (invariant 6)", file=sys.stderr)
             return 2
-        from adapters.export.plain_tree import PlainTreeExporter
         store = SqliteStore(pathlib.Path(args.store))
         try:
-            exporter = PlainTreeExporter(store)
+            if args.target == "plain":
+                from adapters.export.plain_tree import PlainTreeExporter
+                exporter = PlainTreeExporter(store)
+            elif args.target == "retroarch":
+                from adapters.export.retroarch import RetroArchExporter
+                exporter = RetroArchExporter(store, playlist=pathlib.Path(args.playlist) if args.playlist else None,
+                                             playlist_name=args.playlist_name)
+            elif args.target == "launchbox":
+                from adapters.export.launchbox import LaunchBoxExporter
+                exporter = LaunchBoxExporter(store, platform_folder=args.platform_folder, suffix=args.suffix,
+                                             platform_xml=pathlib.Path(args.platform_xml) if args.platform_xml else None)
+            else:
+                from adapters.export.emulationstation import EmulationStationExporter
+                exporter = EmulationStationExporter(store, layout=args.layout)
             plan = exporter.plan(mode=ex.PACK if args.pack else ex.LOCAL)
             dest = pathlib.Path(args.dest)
             if args.mode != "live":

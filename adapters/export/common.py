@@ -59,7 +59,7 @@ class Plan:
     refused: list[Refusal] = field(default_factory=list)
 
 
-Layout = Callable[[Asset, Game], pathlib.Path]
+Layout = Callable[[Asset, Game], "pathlib.Path | list[pathlib.Path]"]  # one path, or one per ROM
 
 
 def plan(store, target: ExportTarget, mode: str, layout: Layout, assets: Iterable[Asset] | None = None) -> Plan:
@@ -71,7 +71,9 @@ def plan(store, target: ExportTarget, mode: str, layout: Layout, assets: Iterabl
         if not d.allowed:
             out.refused.append(Refusal(a, g, d.reason))
             continue
-        out.items.append(Item(a, g, pathlib.Path(layout(a, g)), d.attribution))
+        paths = layout(a, g)
+        for rel in (paths if isinstance(paths, list) else [paths]):
+            out.items.append(Item(a, g, pathlib.Path(rel), d.attribution))
     return out
 
 
@@ -83,7 +85,7 @@ def describe(p: Plan, dest: pathlib.Path) -> list[str]:
     return lines
 
 
-def write_notice(p: Plan, dest: pathlib.Path) -> pathlib.Path:
+def write_notice(p: Plan, dest: pathlib.Path, notice_dir: str = "") -> pathlib.Path:
     mode_text = ("for LOCAL USE in your own frontend: these files are not cleared for redistribution"
                  if p.mode == LOCAL else "a shareable PACK: every file below carries a redistributable licence")
     lines = [f"# NOTICE — c64-boxart export ({p.target.value}, {p.mode})", "",
@@ -98,13 +100,14 @@ def write_notice(p: Plan, dest: pathlib.Path) -> pathlib.Path:
     if p.refused:
         lines += ["", "## Not exported", ""]
         lines += [f"- {r.game.title} — {r.reason} — {r.asset.url}" for r in p.refused]
+    dest = pathlib.Path(dest) / notice_dir if notice_dir else pathlib.Path(dest)
     dest.mkdir(parents=True, exist_ok=True)
     path = dest / "NOTICE.md"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return path
 
 
-def apply(p: Plan, dest: pathlib.Path, store, overwrite: bool = False) -> list[pathlib.Path]:
+def apply(p: Plan, dest: pathlib.Path, store, overwrite: bool = False, notice_dir: str = "") -> list[pathlib.Path]:
     dest = pathlib.Path(dest)
     written = []
     for it in p.items:
@@ -119,5 +122,5 @@ def apply(p: Plan, dest: pathlib.Path, store, overwrite: bool = False) -> list[p
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content)
         written.append(target)
-    written.append(write_notice(p, dest))
+    written.append(write_notice(p, dest, notice_dir))
     return written

@@ -132,3 +132,16 @@ class SharedBytes(unittest.TestCase):
             self.assertEqual(len((root / "MANIFEST.jsonl").read_text(encoding="utf-8").splitlines()), 2)
             self.assertEqual(s.check(), [])
             s.close()
+
+
+class RomsOfGame(unittest.TestCase):
+    def test_roms_of_walks_releases(self):
+        with tempfile.TemporaryDirectory() as d:
+            s = st.SqliteStore(pathlib.Path(d)); seed(s)
+            from core.ontology import RomFile
+            from core.taxonomy import RomFormat
+            s.add_rom(RomFile(path="b/Elite.d64", sha1="b" * 40, size=1, format=RomFormat.D64, release_id="rel:elite-eu"))
+            s.add_rom(RomFile(path="a/Elite.crt", sha1="c" * 40, size=1, format=RomFormat.CRT, release_id="rel:elite-eu"))
+            self.assertEqual([r.path for r in s.roms_of("game:elite")], ["a/Elite.crt", "b/Elite.d64"])
+            self.assertEqual(s.roms_of("game:nope"), [])
+            s.close()
