@@ -32,7 +32,8 @@ TOSEC/No-Intro grammar extended from doc 06; `data/catalog-c64.json` built from 
 
 ## Next steps
 
-1. Live smoke on a real ROM folder: `cli.py identify` -> `acquire --source libretro live` -> each export target `live`
+1. Live smoke PASSED 2026-12-24 on two demo ROMs (acquire live from libretro-thumbnails, all five export layouts, pack
+   refused both fair-use-grey covers). Still to run on a full real ROM folder: `cli.py identify` -> `acquire live` -> exports `live`
    into scratch folders; read NOTICE.md; `tools.check_corpus`.
 2. Catalog notebook: `ask.py Catalog` per sub-group -> `kb/docs/catalog/`.
 3. ScreenScraper request code from doc 05 (jeuRecherche / jeuInfos / mediaJeu, quota fields honoured, systemesListe for
