@@ -13,7 +13,7 @@ from adapters.sources.libretro_thumbnails import LibretroThumbnails
 from adapters.store.sqlite_store import SqliteStore
 from core.taxonomy import LicenceClass
 from tests.test_fetcher import FakeClock, FakeTransport, ROBOTS_ALLOW
-from tests.test_libretro_thumbnails import LISTING, PNG
+from tests.test_libretro_thumbnails import PNG, pages_for
 
 FIX = pathlib.Path(__file__).parent / "fixtures"
 
@@ -29,13 +29,11 @@ class Fixture(unittest.TestCase):
         with zipfile.ZipFile(self.roms / "Paradroid (Europe).zip", "w") as z:
             z.writestr("Paradroid (Europe).prg", b"prg")
         self.store = SqliteStore(root / "store")
-        pages = {"https://raw.githubusercontent.com/robots.txt": ROBOTS_ALLOW}
-        for e in json.loads(LISTING):
-            pages[e["download_url"]] = (200, "image/png", PNG)
+        pages = pages_for()
         self.transport = FakeTransport(pages)
         self.fetcher = Fetcher(transport=self.transport, clock=FakeClock(), user_agent="t")
-        self.catalog = LibretroNamesCatalog(FIX / "github_contents_c64_named_boxarts.json")
-        self.source = LibretroThumbnails(self.fetcher, offline_listing=FIX / "github_contents_c64_named_boxarts.json")
+        self.catalog = LibretroNamesCatalog(FIX / "github_tree_c64.json")
+        self.source = LibretroThumbnails(self.fetcher, offline_listing=FIX / "github_tree_c64.json")
 
     def tearDown(self):
         self.store.close()

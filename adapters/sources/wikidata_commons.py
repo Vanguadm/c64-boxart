@@ -20,6 +20,7 @@ from core.taxonomy import AssetKind, LicenceClass, NamingScheme, Platform, Regio
 SPARQL = "https://query.wikidata.org/sparql"
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 ITEM = {Platform.C64: "Q99775"}
+C64_FIRST_YEAR = 1982
 CATALOG_QUERY = {p: (
     "SELECT ?item ?itemLabel ?pubLabel ?date WHERE { ?item wdt:P31 wd:Q7889 ; wdt:P400 wd:%s . "
     "OPTIONAL { ?item wdt:P123 ?pub } OPTIONAL { ?item wdt:P577 ?date } "
@@ -75,7 +76,10 @@ def _qid(uri: str) -> str:
 
 def _year(binding: dict):
     v = binding.get("date", {}).get("value", "")
-    return int(v[:4]) if re.match(r"^\d{4}", v) else None
+    if not re.match(r"^\d{4}", v):
+        return None
+    year = int(v[:4])
+    return year if C64_FIRST_YEAR <= year <= 2100 else None  # earlier = another platform's first release, not a C64 fact
 
 
 def _label(binding: dict):

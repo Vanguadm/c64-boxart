@@ -1,8 +1,8 @@
 """Catalog snapshots as CatalogPorts.
 
 SnapshotCatalog reads data/catalog-c64.json, written by tools/build_catalog.py from Wikidata (CC0) so
-`identify --offline` has titles to match against. LibretroNamesCatalog turns a libretro-thumbnails
-listing (the GitHub contents JSON) into entries too, so the ~213 No-Intro names are matchable.
+`identify --offline` has titles to match against. LibretroNamesCatalog turns a libretro-thumbnails git
+tree (the GitHub trees JSON) into entries too, so every No-Intro name in the set is matchable.
 """
 
 from __future__ import annotations
@@ -14,7 +14,10 @@ from typing import Iterable
 from core import naming
 from core.ontology import Game, Release, from_jsonld, to_jsonld
 from core.ports import CatalogEntry
-from core.taxonomy import NamingScheme, Platform, Region
+from core.taxonomy import Platform, Region
+from core.treelisting import png_blobs
+
+BOXART_FOLDER = "Named_Boxarts"
 
 
 class SnapshotError(RuntimeError):
@@ -47,18 +50,18 @@ class SnapshotCatalog:
 
 
 class LibretroNamesCatalog:
+    """The libretro-thumbnails tree (git-trees JSON) as a catalog of No-Intro names."""
+
     def __init__(self, listing: pathlib.Path):
         self.listing = pathlib.Path(listing)
 
     def entries(self, platform: Platform) -> Iterable[CatalogEntry]:
-        for entry in json.loads(self.listing.read_text(encoding="utf-8")):
-            name = entry.get("name", "")
-            if entry.get("type") != "file" or not name.lower().endswith(".png"):
-                continue
+        tree = json.loads(self.listing.read_text(encoding="utf-8"))
+        for entry in png_blobs(tree, BOXART_FOLDER):
+            name = entry["path"].rsplit("/", 1)[-1]
             parsed = naming.parse(name[:-4] + ".crt")
             gid = "lr:" + name[:-4]
             game = Game(id=gid, title=parsed.title, platform=platform)
             yield CatalogEntry(game=game, release=Release(
                 id=gid, game_id=gid, region=parsed.region if parsed.regions else Region.UNKNOWN, year=None,
-                publisher="", media=None, scheme=parsed.scheme if parsed.scheme is not NamingScheme.UNKNOWN else NamingScheme.UNKNOWN,
-                scheme_name=name[:-4]))
+                publisher="", media=None, scheme=parsed.scheme, scheme_name=name[:-4]))

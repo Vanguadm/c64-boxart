@@ -47,7 +47,7 @@ class Snapshot(unittest.TestCase):
         self.assertIn("build_catalog", str(c.exception))
 
     def test_libretro_names_become_catalog_entries_too(self):
-        cat = sn.LibretroNamesCatalog(FIX / "github_contents_c64_named_boxarts.json")
+        cat = sn.LibretroNamesCatalog(FIX / "github_tree_c64.json")
         entries = list(cat.entries(Platform.C64))
         self.assertEqual([e.game.title for e in entries], ["Elite", "Last Ninja, The", "Paradroid", "International Karate"])
         self.assertTrue(all(e.game.id.startswith("lr:") for e in entries))

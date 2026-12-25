@@ -24,3 +24,6 @@ Desktop.ini
 
 # probe logs
 .superpowers-probe*.log
+
+# Recorded real API responses (regenerable: .superpowers/record_fixtures.py); the unit tests use the synthetic fixtures
+tests/fixtures/recorded/

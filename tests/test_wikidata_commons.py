@@ -103,3 +103,15 @@ class Images(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Years(unittest.TestCase):
+    def test_publication_year_before_the_c64_is_not_recorded_as_a_release_year(self):
+        # Wikidata P577 is the game's first publication across platforms; a 1971 date cannot be a C64 release.
+        b = {"item": {"type": "uri", "value": "http://www.wikidata.org/entity/Q77"},
+             "itemLabel": {"xml:lang": "en", "type": "literal", "value": "Old Game"},
+             "date": {"type": "literal", "value": "1971-01-01T00:00:00Z"}}
+        e = wc._entry(b)
+        self.assertIsNone(e.release.year)
+        b["date"]["value"] = "1985-06-01T00:00:00Z"
+        self.assertEqual(wc._entry(b).release.year, 1985)
