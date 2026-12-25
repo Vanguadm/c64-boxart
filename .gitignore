@@ -1,0 +1,23 @@
+# Secrets -- bring-your-own credentials live in ~/.config/c64-boxart/.env, never here
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+token*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Regenerable: notebook captures, fulltexts, the asset store, scratch
+kb/raw/
+store/
+.superpowers/
+
+# OS / editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store
