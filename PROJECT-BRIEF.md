@@ -20,8 +20,8 @@
   NotebookLM session is signed out and only the owner can run `python -m notebooklm login`.
 - Grounding check at scaffold time: the `mempalace` MCP was not available in the session; the
   `projects\CLAUDE.md` registry was the fallback. No existing box-art, emulation or C64 project;
-  no host or port claimed. No remote created (not asked; nothing deploys).
-- Deploy target: none. Distribution: not yet decided (a private GitHub remote is required before any).
+  no host or port claimed. Private remote `Vanguadm/c64-boxart` created and pushed 2026-12-24 at the owner's request.
+- Deploy target: none. Distribution: not yet decided; the private remote is in place, so a release would be a visibility change plus a licence file.
 
 ## Done 2026-12-24
 
@@ -42,11 +42,10 @@ TOSEC/No-Intro grammar extended from doc 06; `data/catalog-c64.json` built from 
    the C64 id); TheGamesDB stays a stub until an image licence is published.
 4. TOSEC DAT hash adapter for `HashLookupPort` (phase 2); `RomFormat` growth from doc 07 (m3u, d80, x64, nib, tcrt).
 5. Codex adversarial review of `core/policy.py` + `adapters/sources/fetcher.py` (network egress); file in `four-brothers-out/`.
-6. Private GitHub remote before any distribution.
+6. Decide distribution (licence file for the code, public or not); the private remote exists.
 
 ## Open questions
 
-- Private GitHub remote: not created; needed before any distribution.
 - Catalog notebook scope: v1 = platform/media articles, the two game lists, the category index and 43 publisher pages.
 - Whether a Catalog export (CSV of Game/Release) is a v1 deliverable or later.
 
