@@ -33,7 +33,6 @@
    `C64_BOXART_LIVE=1`.
 4. ScreenScraper / TheGamesDB request code from their kb/docs pages; TOSEC DAT hash adapter (phase 2).
 5. Codex adversarial review of `core/policy.py` + `adapters/sources/fetcher.py` (network egress); file in `four-brothers-out/`.
-6. Commit (the agent session's commits were denied by the auto-mode classifier; see CLAUDE.md Environment).
 
 ## Open questions
 
