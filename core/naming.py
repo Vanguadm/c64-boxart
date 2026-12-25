@@ -38,8 +38,9 @@ class ParsedName:
     flags: tuple[str, ...] = ()
 
 
-_TOSEC = re.compile(
-    r"^(?P<title>[^()\[\]]+?) \((?P<year>\d{4}|\d{2}xx|-)\)\((?P<pub>[^()]*)\)"
+_TOSEC = re.compile(  # Title version (demo) (date)(publisher)(...)[...]  -- kb/docs/domain/06
+    r"^(?P<title>[^()\[\]]+?)(?: (?P<version>v\d[\w.]*|Rev \d+))?(?: \((?P<demo>demo[^()]*)\))?"
+    r" \((?P<year>\d{4}|\d{3}x|\d{2}xx|-)(?:-[\dx]{2}(?:-[\dx]{2})?)?\)\((?P<pub>[^()]*)\)"
     r"(?P<rest>(?:\([^()]*\)|\[[^\]]*\])*)$"
 )
 _GROUPS = re.compile(r"\(([^()]*)\)|\[([^\]]*)\]")
@@ -55,7 +56,7 @@ _NOINTRO_REGIONS = {
     "Netherlands": Region.NETHERLANDS, "Sweden": Region.SWEDEN, "Australia": Region.AUSTRALIA,
     "UK": Region.UK, "United Kingdom": Region.UK,
 }
-_NOINTRO = re.compile(r"^(?P<title>[^()\[\]]+?) \((?P<regions>[A-Za-z ,]+)\)(?P<rest>(?: \([^()]*\))*)$")
+_NOINTRO = re.compile(r"^(?P<bios>\[BIOS\] )?(?P<title>[^()\[\]]+?) \((?P<regions>[A-Za-z ,]+)\)(?P<rest>(?: \([^()]*\)| \[[^\]]*\])*)$")
 _NOINTRO_REV = re.compile(r"^(Rev [0-9A-Za-z.]+|v\d[\d.]*)$")
 _NOINTRO_LANGS = re.compile(r"^([A-Z][a-z](,[A-Z][a-z])*)$")
 _ARTICLE = re.compile(r"^(?P<main>.+), (?P<article>The|A|An)$")
@@ -86,23 +87,27 @@ def _tosec(stem: str) -> Optional[dict]:
     if not m:
         return None
     year_s = m.group("year")
-    year = int(year_s) if year_s.isdigit() else None
+    year = int(year_s[:4]) if year_s[:4].isdigit() else None
     pub = m.group("pub").strip()
     publisher = "" if pub == "-" else pub
-    region, language, flags = Region.UNKNOWN, "", []
+    regions: list = []
+    language, flags = "", []
+    if m.group("demo"):
+        flags.append(m.group("demo").strip())
     for paren, bracket in _GROUPS.findall(m.group("rest")):
         if bracket:
             flags.append(bracket.strip())
             continue
         g = paren.strip()
-        if g in _TOSEC_COUNTRIES and region is Region.UNKNOWN:
-            region = _TOSEC_COUNTRIES[g]
-        elif re.fullmatch(r"[a-z]{2}", g) and not language:
-            language = g
+        if not regions and g and all(part in _TOSEC_COUNTRIES for part in g.split("-")):
+            regions = [_TOSEC_COUNTRIES[part] for part in g.split("-")]
+        elif re.fullmatch(r"[a-z]{2}(?:-[a-z]{2})*", g) and not language:
+            language = g.split("-")[0]
         else:
             flags.append(g)
     return dict(scheme=NamingScheme.TOSEC, title=m.group("title").strip(), year=year, publisher=publisher,
-                region=region, regions=(region,) if region is not Region.UNKNOWN else (),
+                revision=(m.group("version") or "").strip(),
+                region=regions[0] if regions else Region.UNKNOWN, regions=tuple(regions),
                 language=language, flags=tuple(flags))
 
 
@@ -115,8 +120,11 @@ def _nointro(stem: str) -> Optional[dict]:
         return None
     regions = tuple(_NOINTRO_REGIONS[n] for n in names)
     region = Region.WORLD if len(regions) >= 3 else regions[0]
-    revision, language, flags = "", "", []
-    for paren, _ in _GROUPS.findall(m.group("rest")):
+    revision, language, flags = "", "", (["BIOS"] if m.group("bios") else [])
+    for paren, bracket in _GROUPS.findall(m.group("rest")):
+        if bracket:
+            flags.append(bracket.strip())
+            continue
         g = paren.strip()
         if _NOINTRO_REV.match(g) and not revision:
             revision = g

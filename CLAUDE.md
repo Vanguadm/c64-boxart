@@ -29,14 +29,15 @@ check and the owner's licence decision).
     cli.py      scan | identify | acquire [live] | pending | check | export --target plain|retroarch|launchbox|emulationstation [live]
     tools/      check_sources.py (kb/SOURCES.md gate), check_corpus.py (store gate), build_catalog.py, tls.py
     tests/      stdlib unittest, synthetic fixtures in tests/fixtures/, NO network (tests/test_architecture.py enforces)
-    kb/         SOURCES.md (APPROVED 2026-12-24, 94 URLs), notebooks.json, raw/ (git-ignored), docs/
+    kb/         SOURCES.md (APPROVED 2026-12-24, 94 URLs, both notebooks ingested 44/44 + 50/50), notebooks.json,
+                raw/ (git-ignored: source lists, fulltexts, ask answers), docs/domain/01..08 (every claim carries a URL)
     .superpowers/  git-ignored drivers: create.py ingest.py fulltext.py ask.py record_fixtures.py
 
 ## Running
 
 Interpreter: `C:\Users\james\AI\Python312\python.exe` (the PATH `python` is the Store stub). From the repo root:
 
-    C:/Users/james/AI/Python312/python.exe -m unittest discover -s tests -t . -p "test_*.py"   # 179 tests, <1 s
+    C:/Users/james/AI/Python312/python.exe -m unittest discover -s tests -t . -p "test_*.py"   # 222 tests, ~1.5 s
     C:/Users/james/AI/Python312/python.exe -m tools.check_sources [--offline] [--topic Domain|Catalog] [--notebook-json kb/raw/domain-source-list.json]
     C:/Users/james/AI/Python312/python.exe -m tools.check_corpus [--store store]
     C:/Users/james/AI/Python312/python.exe -m tools.build_catalog            # one Wikidata SPARQL GET -> data/catalog-c64.json
@@ -75,7 +76,9 @@ NotebookLM CLI (the `notebooklm.exe` shim is missing from the venv; always `pyth
 10. Sources excluded by decision (2026-12-24): GameBase64 (personal, non-commercial, view-only
     on its site) and Lemon64. Do not add a scraper for either. `check_sources.py` and `core/policy.py` both refuse the hosts.
 11. Frontend layouts and third-party request shapes are coded only after the Domain notebook's pages are
-    distilled into `kb/docs/` with their URLs; until then `cli.py export` and the BYO adapters say so and stop.
+    distilled into `kb/docs/` with their URLs. Done for the four exporters (docs 01-03) and the fetcher's
+    User-Agent and robots rules (docs 04, 08); the ScreenScraper and TheGamesDB request code is still pending
+    (doc 05 carries the API facts; TheGamesDB states no image licence, so its images would be `unknown`).
 12. A match below `core.match.THRESHOLD` or a tie is `Pending`, never a best guess; humans resolve it in an
     accept file (`cli.py identify --accept`).
 

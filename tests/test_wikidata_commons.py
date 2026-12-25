@@ -115,3 +115,13 @@ class Years(unittest.TestCase):
         self.assertIsNone(e.release.year)
         b["date"]["value"] = "1985-06-01T00:00:00Z"
         self.assertEqual(wc._entry(b).release.year, 1985)
+
+
+class Etiquette(unittest.TestCase):
+    """kb/docs/domain/04: non-interactive Action API calls carry maxlag; JSON; GET."""
+
+    def test_imageinfo_url_carries_maxlag_and_json(self):
+        u = wc.imageinfo_url("File:X.png")
+        self.assertIn("maxlag=5", u)
+        self.assertIn("format=json", u)
+        self.assertTrue(u.startswith("https://commons.wikimedia.org/w/api.php?"))

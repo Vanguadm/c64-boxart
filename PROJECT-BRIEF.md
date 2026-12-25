@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-24
 - **Goal:** Acquire Commodore 64 (VICE x64) box art with provenance and licence, and export it to RetroArch, LaunchBox, EmulationStation and a plain tree, as a reusable tool grounded by a NotebookLM knowledge base.
-- **Status:** active (core, sources, store, scan/identify/acquire built test-first; KB ingest and exporters pending)
+- **Status:** active (core, sources, store, scan/identify/acquire, both notebooks ingested, kb/docs 01-08, four exporters; 222 tests)
 
 ## Stack / constraints
 
@@ -10,7 +10,7 @@
   Pillow only inside `adapters/image/` in a project `.venv`.
 - Decoupled: `core/` (taxonomy, ontology, TOSEC + No-Intro naming, matcher, identify, licence/robots policy,
   ports) -> `adapters/` (sources, roms, catalog, store, export, image) -> `app.py` -> `cli.py`. Test-first
-  throughout (179 tests on 2026-12-24); no network in tests, enforced by `tests/test_architecture.py`.
+  throughout (222 tests on 2026-12-24); no network in tests, enforced by `tests/test_architecture.py`.
 - Purpose is a reusable tool/product, so source licence, robots and rate limits are hard
   constraints. v1 sources: libretro-thumbnails and Wikidata/Wikimedia Commons built in (licence
   recorded per asset); ScreenScraper and TheGamesDB as bring-your-own-credentials adapters;
@@ -23,16 +23,23 @@
   no host or port claimed. No remote created (not asked; nothing deploys).
 - Deploy target: none. Distribution: not yet decided (a private GitHub remote is required before any).
 
+## Done 2026-12-24
+
+Both notebooks created and ingested (Domain `7b2fd1c3…`, Catalog `7c7e1e31…`, ids in `kb/notebooks.json`), 94 fulltexts
+captured, 8 Domain asks distilled into `kb/docs/domain/01..08`; exporters for RetroArch, LaunchBox, EmulationStation
+(legacy gamelist merge) and ES-DE written from docs 01-03; fetcher User-Agent and robots rules from docs 04 and 08;
+TOSEC/No-Intro grammar extended from doc 06; `data/catalog-c64.json` built from Wikidata (3,966 games).
+
 ## Next steps
 
-1. Owner: `python -m notebooklm login` (see CLAUDE.md), then `.superpowers/create.py`, `ingest.py Domain`, `ingest.py Catalog`,
-   `tools.check_sources --notebook-json`, `fulltext.py`, `ask.py` -> write `kb/docs/` with a URL on every claim.
-2. Exporters from `kb/docs/`: retroarch, launchbox, emulationstation (gamelist merge), plain_tree (+ NOTICE.md, `--pack`);
-   golden-tree tests; wire `cli.py export`.
-3. Owner: `.superpowers/record_fixtures.py` (real API shapes) and `tools.build_catalog` (Wikidata snapshot); opt-in live smoke
-   `C64_BOXART_LIVE=1`.
-4. ScreenScraper / TheGamesDB request code from their kb/docs pages; TOSEC DAT hash adapter (phase 2).
+1. Live smoke on a real ROM folder: `cli.py identify` -> `acquire --source libretro live` -> each export target `live`
+   into scratch folders; read NOTICE.md; `tools.check_corpus`.
+2. Catalog notebook: `ask.py Catalog` per sub-group -> `kb/docs/catalog/`.
+3. ScreenScraper request code from doc 05 (jeuRecherche / jeuInfos / mediaJeu, quota fields honoured, systemesListe for
+   the C64 id); TheGamesDB stays a stub until an image licence is published.
+4. TOSEC DAT hash adapter for `HashLookupPort` (phase 2); `RomFormat` growth from doc 07 (m3u, d80, x64, nib, tcrt).
 5. Codex adversarial review of `core/policy.py` + `adapters/sources/fetcher.py` (network egress); file in `four-brothers-out/`.
+6. Private GitHub remote before any distribution.
 
 ## Open questions
 

@@ -68,3 +68,13 @@ class TheGamesDB(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ScreenScraperTerms(unittest.TestCase):
+    """kb/docs/domain/05: data and media are CC BY-NC-SA 4.0; the API is for entirely free software; softname is sent."""
+
+    def test_licence_default_and_softname(self):
+        from core.taxonomy import LicenceClass
+        self.assertIs(ss.SOURCE.licence_default, LicenceClass.CC_BY_NC_SA)
+        self.assertEqual(ss.SOFTNAME, "c64-boxart")
+        self.assertIn("api.screenscraper.fr", ss.SOURCE.robots_exempt_hosts)

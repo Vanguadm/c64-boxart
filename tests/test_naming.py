@@ -93,3 +93,57 @@ class Unknown(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TosecFromTheConvention(unittest.TestCase):
+    """kb/docs/domain/06: 'Title version (demo) (date)(publisher)(system)(video)(country)(language)(copyright)(devstatus)(media type)(media label)[flags][more info]'."""
+
+    def test_date_shapes_199x_and_full_dates(self):
+        self.assertIsNone(nm.parse("Game (199x)(-).d64").year)
+        self.assertEqual(nm.parse("Game (1985-03-12)(Pub).d64").year, 1985)
+        self.assertEqual(nm.parse("Game (19xx-03)(Pub).d64").year, None)
+
+    def test_version_token_before_the_date_is_not_part_of_the_title(self):
+        p = nm.parse("Elite v1.1 (1985)(Firebird).d64")
+        self.assertEqual((p.title, p.revision), ("Elite", "v1.1"))
+        p2 = nm.parse("Elite Rev 2 (1985)(Firebird).d64")
+        self.assertEqual((p2.title, p2.revision), ("Elite", "Rev 2"))
+
+    def test_demo_group_before_the_date(self):
+        p = nm.parse("Elite (demo) (1985)(Firebird).d64")
+        self.assertEqual(p.title, "Elite")
+        self.assertIn("demo", p.flags)
+
+    def test_multi_country_and_multi_language_flags(self):
+        p = nm.parse("Game (1988)(Pub)(DE-FR)(de-fr).d64")
+        self.assertEqual(p.region, Region.GERMANY)
+        self.assertEqual(p.regions, (Region.GERMANY, Region.FRANCE))
+        self.assertEqual(p.language, "de")
+        p2 = nm.parse("Game (1988)(Pub)(M3).d64")
+        self.assertIn("M3", p2.flags)
+
+    def test_unknown_publisher_hyphen_and_multiple_publishers(self):
+        self.assertEqual(nm.parse("Game (1988)(-).d64").publisher, "")
+        self.assertEqual(nm.parse("Game (1988)(Hewson - Firebird).d64").publisher, "Hewson - Firebird")
+
+    def test_media_type_and_more_info_flags(self):
+        p = nm.parse("Game (1988)(Pub)(Tape 2 of 2 Side B)[cr Remember][aka Spiel].t64")
+        self.assertIn("Tape 2 of 2 Side B", p.flags)
+        self.assertIn("aka Spiel", p.flags)
+
+
+class NoIntroFromTheConvention(unittest.TestCase):
+    """kb/docs/domain/06: '[BIOS flag] Title (Region) (Languages) (Version) (Devstatus) (Additional) (Special) (License) [Status]'."""
+
+    def test_languages_devstatus_licence_and_status(self):
+        p = nm.parse("Game (Europe) (En,Fr,De) (Rev 1) (Beta) (Unl) [b].crt")
+        self.assertEqual(p.language, "en")
+        self.assertEqual(p.revision, "Rev 1")
+        for f in ("Beta", "Unl", "b"):
+            self.assertIn(f, p.flags)
+
+    def test_bios_flag_prefix(self):
+        p = nm.parse("[BIOS] Commodore 64 Kernal (World).crt")
+        self.assertEqual(p.title, "Commodore 64 Kernal")
+        self.assertIn("BIOS", p.flags)
+        self.assertEqual(p.region, Region.WORLD)

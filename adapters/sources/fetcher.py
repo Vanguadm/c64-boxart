@@ -18,7 +18,9 @@ from typing import Optional
 from core import policy
 from core.ontology import Source
 
-DEFAULT_USER_AGENT = "c64-boxart/0.1 (+https://github.com/Vanguadm; box-art tool) python-urllib"
+# Wikimedia User-Agent policy (kb/docs/domain/04): <client>/<version> (<contact>) <library>/<version>, include "bot",
+# never a bare generic agent such as python-urllib or curl.
+DEFAULT_USER_AGENT = "c64-boxart-bot/0.1 (+https://github.com/Vanguadm/c64-boxart; box-art tool) python-urllib/3.12"
 
 
 class FetchRefused(RuntimeError):
@@ -76,12 +78,16 @@ class Fetcher:
         if host not in self._robots:
             status, _, body = self.transport.get(f"{parts.scheme}://{parts.netloc}/robots.txt",
                                                  {"User-Agent": self.user_agent})
-            if status == 200:
+            if status == 200:  # RFC 9309: follow the parseable rules
                 rp = urllib.robotparser.RobotFileParser()
                 rp.parse(body.decode("utf-8", "replace").splitlines())
                 self._robots[host] = rp
-            else:
-                self._robots[host] = None  # no robots.txt: allowed
+            elif 400 <= status <= 499:  # unavailable: the crawler MAY access any resource
+                self._robots[host] = None
+            else:  # 5xx or network error: undefined robots.txt means complete disallow (RFC 9309)
+                rp = urllib.robotparser.RobotFileParser()
+                rp.parse(["User-agent: *", "Disallow: /"])
+                self._robots[host] = rp
         rp = self._robots[host]
         return True if rp is None else rp.can_fetch(self.user_agent, url)
 

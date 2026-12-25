@@ -113,3 +113,40 @@ class Gate(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UserAgentPolicy(unittest.TestCase):
+    """kb/docs/domain/04: Wikimedia requires an informative User-Agent with contact info, never a generic one, and
+    asks automated agents to include "bot"."""
+
+    def test_default_user_agent_is_descriptive_with_contact_and_bot(self):
+        ua = fx.DEFAULT_USER_AGENT
+        self.assertTrue(ua.lower().startswith("c64-boxart"))
+        self.assertIn("bot", ua.lower())
+        self.assertIn("https://", ua)  # contact
+        for generic in ("python-urllib", "python-requests", "curl", "lwp"):
+            self.assertFalse(ua.lower().startswith(generic), ua)
+
+
+class RobotsAvailability(unittest.TestCase):
+    """kb/docs/domain/08 (RFC 9309): robots.txt unavailable (4xx) means any resource may be accessed; unreachable
+    (5xx or network error) means complete disallow."""
+
+    def setUp(self):
+        self.t = FakeTransport({"https://raw.githubusercontent.com/x/Elite.png": (200, "image/png", b"\x89PNG")})
+        self.f = fx.Fetcher(transport=self.t, clock=FakeClock(), user_agent="t")
+
+    def test_404_robots_means_allowed(self):
+        self.t.pages["https://raw.githubusercontent.com/robots.txt"] = (404, "text/plain", b"")
+        self.assertEqual(self.f.get(source(), "https://raw.githubusercontent.com/x/Elite.png")[0], b"\x89PNG")
+
+    def test_5xx_robots_means_complete_disallow(self):
+        self.t.pages["https://raw.githubusercontent.com/robots.txt"] = (503, "text/plain", b"")
+        with self.assertRaises(fx.FetchRefused) as c:
+            self.f.get(source(), "https://raw.githubusercontent.com/x/Elite.png")
+        self.assertIn("robots", str(c.exception))
+
+    def test_network_error_on_robots_means_complete_disallow(self):
+        self.t.pages["https://raw.githubusercontent.com/robots.txt"] = (0, "", b"timed out")
+        with self.assertRaises(fx.FetchRefused):
+            self.f.get(source(), "https://raw.githubusercontent.com/x/Elite.png")

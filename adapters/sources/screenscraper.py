@@ -19,13 +19,14 @@ SOURCE = Source(
     name="screenscraper",
     hosts=("screenscraper.fr",),
     trust=SourceTrust.BYO,
-    licence_default=LicenceClass.PERSONAL_NONCOMMERCIAL,
+    licence_default=LicenceClass.CC_BY_NC_SA,  # data and media are CC BY-NC-SA 4.0 (kb/docs/domain/05)
     honours_robots=True,
     min_interval_s=1.1,
     needs_credentials=True,
     robots_exempt_hosts=("api.screenscraper.fr",),
 )
 NEEDED = ("devid", "devpassword", "user", "password")
+SOFTNAME = "c64-boxart"  # sent as softname on every call; the API is for entirely free software (kb/docs/domain/05)
 PENDING = "ScreenScraper requests are coded only after kb/docs/ carries its API pages (Domain notebook); not yet"
 
 

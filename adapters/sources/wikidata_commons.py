@@ -49,7 +49,7 @@ def sparql_url(query: str) -> str:
 def imageinfo_url(title: str) -> str:
     return COMMONS_API + "?" + urllib.parse.urlencode({
         "action": "query", "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime|sha1",
-        "titles": title, "format": "json"})
+        "titles": title, "format": "json", "maxlag": "5"})  # maxlag: non-interactive (API:Etiquette)
 
 
 _LICENCE_TABLE = (
