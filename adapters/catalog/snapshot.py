@@ -1,8 +1,8 @@
 """Catalog snapshots as CatalogPorts.
 
 SnapshotCatalog reads data/catalog-c64.json, written by tools/build_catalog.py from Wikidata (CC0) so
-`identify --offline` has titles to match against. LibretroNamesCatalog turns a libretro-thumbnails git
-tree (the GitHub trees JSON) into entries too, so every No-Intro name in the set is matchable.
+`identify --offline` has titles to match against. LibretroNamesCatalog turns a saved libretro-thumbnails
+Named_Boxarts subtree (GitHub git-trees JSON, bare filenames) into entries too, so every No-Intro name is matchable.
 """
 
 from __future__ import annotations
@@ -17,7 +17,6 @@ from core.ports import CatalogEntry
 from core.taxonomy import Platform, Region
 from core.treelisting import png_blobs
 
-BOXART_FOLDER = "Named_Boxarts"
 
 
 class SnapshotError(RuntimeError):
@@ -57,8 +56,8 @@ class LibretroNamesCatalog:
 
     def entries(self, platform: Platform) -> Iterable[CatalogEntry]:
         tree = json.loads(self.listing.read_text(encoding="utf-8"))
-        for entry in png_blobs(tree, BOXART_FOLDER):
-            name = entry["path"].rsplit("/", 1)[-1]
+        for entry in png_blobs(tree):  # a saved Named_Boxarts subtree: bare filenames
+            name = entry["path"]
             parsed = naming.parse(name[:-4] + ".crt")
             gid = "lr:" + name[:-4]
             game = Game(id=gid, title=parsed.title, platform=platform)

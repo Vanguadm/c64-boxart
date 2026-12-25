@@ -32,8 +32,8 @@ class Fixture(unittest.TestCase):
         pages = pages_for()
         self.transport = FakeTransport(pages)
         self.fetcher = Fetcher(transport=self.transport, clock=FakeClock(), user_agent="t")
-        self.catalog = LibretroNamesCatalog(FIX / "github_tree_c64.json")
-        self.source = LibretroThumbnails(self.fetcher, offline_listing=FIX / "github_tree_c64.json")
+        self.catalog = LibretroNamesCatalog(FIX / "github_subtree_c64_boxarts.json")
+        self.source = LibretroThumbnails(self.fetcher, offline_listing=FIX / "github_subtree_c64_boxarts.json")
 
     def tearDown(self):
         self.store.close()

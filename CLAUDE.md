@@ -39,7 +39,7 @@ Interpreter: `C:\Users\james\AI\Python312\python.exe` (the PATH `python` is the 
     C:/Users/james/AI/Python312/python.exe -m tools.check_corpus [--store store]
     C:/Users/james/AI/Python312/python.exe -m tools.build_catalog            # one Wikidata SPARQL GET -> data/catalog-c64.json
     C:/Users/james/AI/Python312/python.exe cli.py scan <roms>
-    C:/Users/james/AI/Python312/python.exe cli.py identify <roms> [--libretro-listing FILE] [--accept pending.json]
+    C:/Users/james/AI/Python312/python.exe cli.py identify <roms> [--libretro-listing SUBTREE.json] [--accept pending.json]
     C:/Users/james/AI/Python312/python.exe cli.py acquire --source libretro [--source commons] [live]   # dry run without `live`
     C:/Users/james/AI/Python312/python.exe cli.py pending | check
 

@@ -1,0 +1,8 @@
+{"sha": "0000000000000000000000000000000000000000", "url": "https://api.github.com/repos/libretro-thumbnails/Commodore_-_64/git/trees/master",
+ "tree": [
+  {"path": "README.md", "mode": "100644", "type": "blob", "sha": "5555555555555555555555555555555555555555", "size": 12},
+  {"path": "Named_Boxarts", "mode": "040000", "type": "tree", "sha": "6666666666666666666666666666666666666666"},
+  {"path": "Named_Snaps", "mode": "040000", "type": "tree", "sha": "7777777777777777777777777777777777777777"},
+  {"path": "Named_Titles", "mode": "040000", "type": "tree", "sha": "8888888888888888888888888888888888888888"}
+ ],
+ "truncated": false}
