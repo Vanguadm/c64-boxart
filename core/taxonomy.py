@@ -162,3 +162,7 @@ def parse_language(value: str) -> str:
     if not _ISO_639_1.match(key):
         raise VocabularyError(f"Language: not an ISO 639-1 code: {value!r}")
     return key
+
+
+# File extension for each image mime type the store and exporters handle. One table, used by both.
+MIME_EXT: dict[str, str] = {"image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "image/webp": "webp"}

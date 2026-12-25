@@ -55,7 +55,10 @@ def main(argv=None) -> int:
     a.add_argument("--libretro-listing"); a.add_argument("mode", nargs="?", choices=["live"])
     pe = sub.add_parser("pending"); pe.add_argument("--store", default=str(DEFAULT_STORE))
     c = sub.add_parser("check"); c.add_argument("--store", default=str(DEFAULT_STORE))
-    e = sub.add_parser("export"); e.add_argument("--target"); e.add_argument("--store", default=str(DEFAULT_STORE))
+    e = sub.add_parser("export"); e.add_argument("--target", required=True, choices=["plain", "retroarch", "launchbox", "emulationstation"])
+    e.add_argument("--store", default=str(DEFAULT_STORE)); e.add_argument("--dest", required=True)
+    e.add_argument("--pack", action="store_true", help="shareable pack: only redistributable licences (plain target only)")
+    e.add_argument("--overwrite", action="store_true"); e.add_argument("mode", nargs="?", choices=["live"])
     args = p.parse_args(argv)
 
     if args.cmd == "scan":
@@ -108,10 +111,28 @@ def main(argv=None) -> int:
         from tools.check_corpus import main as check_main
         return check_main(["--store", args.store])
     if args.cmd == "export":
-        print("export: the frontend exporters are written after the Domain notebook's pages for RetroArch, LaunchBox and "
-              "EmulationStation are distilled into kb/docs/ (project invariant: layouts are not coded from memory).",
-              file=sys.stderr)
-        return 2
+        from adapters.export import common as ex
+        if args.target != "plain":
+            print(f"export {args.target}: written after the Domain notebook's pages for that frontend are distilled into "
+                  "kb/docs/ (invariant 11: layouts are not coded from memory).", file=sys.stderr)
+            return 2
+        from adapters.export.plain_tree import PlainTreeExporter
+        store = SqliteStore(pathlib.Path(args.store))
+        try:
+            exporter = PlainTreeExporter(store)
+            plan = exporter.plan(mode=ex.PACK if args.pack else ex.LOCAL)
+            dest = pathlib.Path(args.dest)
+            if args.mode != "live":
+                print("\n".join(ex.describe(plan, dest)))
+                print("dry run: add `live` to write")
+                return 0
+            written = exporter.write(plan, dest, overwrite=args.overwrite)
+        finally:
+            store.close()
+        for p in written:
+            print(f"WROTE {p}")
+        print(f"{len(written)} file(s) written to {dest}; {len(plan.refused)} refused (see NOTICE.md)")
+        return 0
     return 1
 
 
