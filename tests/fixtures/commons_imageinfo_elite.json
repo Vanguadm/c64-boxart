@@ -1,0 +1,10 @@
+{"batchcomplete": "", "query": {"normalized": [{"from": "File:Elite_C64_cover.jpg", "to": "File:Elite C64 cover.jpg"}],
+ "pages": {"12345": {"pageid": 12345, "ns": 6, "title": "File:Elite C64 cover.jpg", "imagerepository": "local",
+  "imageinfo": [{"size": 20480, "width": 600, "height": 800, "sha1": "abcdefabcdefabcdefabcdefabcdefabcdefabcd", "mime": "image/jpeg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Elite_C64_cover.jpg",
+   "descriptionurl": "https://commons.wikimedia.org/wiki/File:Elite_C64_cover.jpg",
+   "extmetadata": {"LicenseShortName": {"value": "CC BY-SA 4.0", "source": "commons-desc-page"},
+                   "License": {"value": "cc-by-sa-4.0", "source": "commons-templates"},
+                   "Artist": {"value": "Firebird Software", "source": "commons-desc-page"},
+                   "Credit": {"value": "Own scan", "source": "commons-desc-page"},
+                   "AttributionRequired": {"value": "true", "source": "commons-desc-page"}}}]}}}}

@@ -21,3 +21,6 @@ store/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# probe logs
+.superpowers-probe*.log

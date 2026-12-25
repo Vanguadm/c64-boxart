@@ -1,0 +1,15 @@
+{"head": {"vars": ["item", "itemLabel", "pubLabel", "date"]},
+ "results": {"bindings": [
+  {"item": {"type": "uri", "value": "http://www.wikidata.org/entity/Q1000001"},
+   "itemLabel": {"xml:lang": "en", "type": "literal", "value": "Elite"},
+   "pubLabel": {"xml:lang": "en", "type": "literal", "value": "Firebird Software"},
+   "date": {"datatype": "http://www.w3.org/2001/XMLSchema#dateTime", "type": "literal", "value": "1985-01-01T00:00:00Z"}},
+  {"item": {"type": "uri", "value": "http://www.wikidata.org/entity/Q1000002"},
+   "itemLabel": {"xml:lang": "en", "type": "literal", "value": "Paradroid"},
+   "pubLabel": {"xml:lang": "en", "type": "literal", "value": "Hewson Consultants"},
+   "date": {"datatype": "http://www.w3.org/2001/XMLSchema#dateTime", "type": "literal", "value": "1985-01-01T00:00:00Z"}},
+  {"item": {"type": "uri", "value": "http://www.wikidata.org/entity/Q1000003"},
+   "itemLabel": {"xml:lang": "en", "type": "literal", "value": "The Last Ninja"}},
+  {"item": {"type": "uri", "value": "http://www.wikidata.org/entity/Q1000004"},
+   "itemLabel": {"type": "literal", "value": "Q1000004"}}
+ ]}}

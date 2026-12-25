@@ -1,0 +1,12 @@
+[
+  {"name": "Elite (Europe).png", "path": "Named_Boxarts/Elite (Europe).png", "sha": "1111111111111111111111111111111111111111", "size": 20480, "type": "file",
+   "download_url": "https://raw.githubusercontent.com/libretro-thumbnails/Commodore_-_64/master/Named_Boxarts/Elite%20%28Europe%29.png"},
+  {"name": "Last Ninja, The (Europe).png", "path": "Named_Boxarts/Last Ninja, The (Europe).png", "sha": "2222222222222222222222222222222222222222", "size": 30720, "type": "file",
+   "download_url": "https://raw.githubusercontent.com/libretro-thumbnails/Commodore_-_64/master/Named_Boxarts/Last%20Ninja%2C%20The%20%28Europe%29.png"},
+  {"name": "Paradroid (Europe).png", "path": "Named_Boxarts/Paradroid (Europe).png", "sha": "3333333333333333333333333333333333333333", "size": 10240, "type": "file",
+   "download_url": "https://raw.githubusercontent.com/libretro-thumbnails/Commodore_-_64/master/Named_Boxarts/Paradroid%20%28Europe%29.png"},
+  {"name": "International Karate (USA, Europe).png", "path": "Named_Boxarts/International Karate (USA, Europe).png", "sha": "4444444444444444444444444444444444444444", "size": 10240, "type": "file",
+   "download_url": "https://raw.githubusercontent.com/libretro-thumbnails/Commodore_-_64/master/Named_Boxarts/International%20Karate%20%28USA%2C%20Europe%29.png"},
+  {"name": "README.md", "path": "Named_Boxarts/README.md", "sha": "5555555555555555555555555555555555555555", "size": 12, "type": "file",
+   "download_url": "https://raw.githubusercontent.com/libretro-thumbnails/Commodore_-_64/master/Named_Boxarts/README.md"}
+]

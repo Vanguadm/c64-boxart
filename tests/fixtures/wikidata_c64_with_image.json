@@ -1,0 +1,13 @@
+{"head": {"vars": ["item", "itemLabel", "image", "pubLabel", "date"]},
+ "results": {"bindings": [
+  {"item": {"type": "uri", "value": "http://www.wikidata.org/entity/Q1000001"},
+   "itemLabel": {"xml:lang": "en", "type": "literal", "value": "Elite"},
+   "image": {"type": "uri", "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Elite%20C64%20cover.jpg"},
+   "pubLabel": {"xml:lang": "en", "type": "literal", "value": "Firebird Software"},
+   "date": {"datatype": "http://www.w3.org/2001/XMLSchema#dateTime", "type": "literal", "value": "1985-01-01T00:00:00Z"}},
+  {"item": {"type": "uri", "value": "http://www.wikidata.org/entity/Q1000002"},
+   "itemLabel": {"xml:lang": "en", "type": "literal", "value": "Paradroid"},
+   "image": {"type": "uri", "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Paradroid%20cover.png"},
+   "pubLabel": {"xml:lang": "en", "type": "literal", "value": "Hewson Consultants"},
+   "date": {"datatype": "http://www.w3.org/2001/XMLSchema#dateTime", "type": "literal", "value": "1985-01-01T00:00:00Z"}}
+ ]}}

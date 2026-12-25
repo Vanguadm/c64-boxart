@@ -1,0 +1,6 @@
+{"batchcomplete": "", "query": {"pages": {"22222": {"pageid": 22222, "ns": 6, "title": "File:Paradroid cover.png", "imagerepository": "local",
+  "imageinfo": [{"size": 10240, "width": 500, "height": 700, "sha1": "1234512345123451234512345123451234512345", "mime": "image/png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Paradroid_cover.png",
+   "descriptionurl": "https://commons.wikimedia.org/wiki/File:Paradroid_cover.png",
+   "extmetadata": {"LicenseShortName": {"value": "Some custom permission", "source": "commons-desc-page"},
+                   "Artist": {"value": "unknown", "source": "commons-desc-page"}}}]}}}}
