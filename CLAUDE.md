@@ -30,8 +30,9 @@ check and the owner's licence decision).
     tools/      check_sources.py (kb/SOURCES.md gate), check_corpus.py (store gate), build_catalog.py, tls.py
     tests/      stdlib unittest, synthetic fixtures in tests/fixtures/, NO network (tests/test_architecture.py enforces)
     kb/         SOURCES.md (APPROVED 2026-12-24, 94 URLs, both notebooks ingested 44/44 + 50/50), notebooks.json,
-                raw/ (git-ignored: source lists, fulltexts, ask answers), docs/domain/01..08 (every claim carries a URL)
-    .superpowers/  git-ignored drivers: create.py ingest.py fulltext.py ask.py record_fixtures.py
+                raw/ (git-ignored: source lists, fulltexts, ask answers), docs/domain/01..08 + docs/catalog/01..04
+                (every claim carries a URL; publisher facts are tables, one row per company)
+    .superpowers/  git-ignored drivers: create.py ingest.py fulltext.py ask.py ask_batches.py record_fixtures.py
 
 ## Running
 

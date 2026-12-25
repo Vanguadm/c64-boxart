@@ -35,7 +35,9 @@ TOSEC/No-Intro grammar extended from doc 06; `data/catalog-c64.json` built from 
 1. Live smoke PASSED 2026-12-24 on two demo ROMs (acquire live from libretro-thumbnails, all five export layouts, pack
    refused both fair-use-grey covers). Still to run on a full real ROM folder: `cli.py identify` -> `acquire live` -> exports `live`
    into scratch folders; read NOTICE.md; `tools.check_corpus`.
-2. Catalog notebook: `ask.py Catalog` per sub-group -> `kb/docs/catalog/`.
+2. Catalog docs DONE 2026-12-24 (`kb/docs/catalog/01..04`; publisher groups asked in batches of five sources because a
+   whole-group answer overflowed the RPC). Follow-ups: a dedicated ask for Melbourne House (no passages returned), and
+   replace the Accolade entry (a disambiguation page) in the next owner-approved SOURCES.md revision.
 3. ScreenScraper request code from doc 05 (jeuRecherche / jeuInfos / mediaJeu, quota fields honoured, systemesListe for
    the C64 id); TheGamesDB stays a stub until an image licence is published.
 4. TOSEC DAT hash adapter for `HashLookupPort` (phase 2); `RomFormat` growth from doc 07 (m3u, d80, x64, nib, tcrt).
